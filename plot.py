@@ -20,7 +20,7 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
 fig, axes = plt.subplots(2, 2, figsize=(12, 7.5), layout="constrained")
 panels = [
     ("Число итераций", [runs[0], runs[1]]),
-    ("Награда за доставку куба", [runs[0], runs[2]]),
+    ("Приближение захвата и доставка куба", [runs[0], runs[2], runs[4]]),
     ("Награда за исходную позу", [runs[0], runs[3]]),
 ]
 for ax, (title, names) in zip(axes.flat, panels):
@@ -33,7 +33,7 @@ for ax, (title, names) in zip(axes.flat, panels):
     ax.set(xlabel="Итерация", ylabel="Средняя награда", xlim=(0, 1000), ylim=(0, None))
     ax.set_title(title, loc="left", fontweight="bold")
     ax.grid(axis="y", alpha=0.22)
-    ax.legend(frameon=False, loc="lower right")
+    ax.legend(frameon=False, loc="center right" if len(names) == 3 else "lower right")
 
 ax = axes[1, 1]
 for n, name in enumerate(runs):
