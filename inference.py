@@ -55,6 +55,7 @@ def episode(model, env, reset, step, seed, length):
         "success": int(distance < 0.05), "grasp": int(peak_z > 0.20),
         "final_distance_m": round(float(distance), 6),
         "max_cube_z_m": round(peak_z, 6),
+        "cube_shift_xy_m": round(float(np.linalg.norm(q[9:11] - start[9:11])), 6),
         "min_gripper_distance_m": round(min_gap, 6),
         "max_joint_displacement_rad": round(max_motion, 6),
     }
